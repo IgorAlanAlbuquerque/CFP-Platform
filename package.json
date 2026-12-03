@@ -47,7 +47,7 @@
     "webpack-cli": "^7.0.0",
     "webpack-dev-server": "^6.1.0"
   },
-  "name": "cpf-plataform",
+  "name": "cfp-platform",
   "version": "0.0.0",
   "private": true,
   "dependencies": {
