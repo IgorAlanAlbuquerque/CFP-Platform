@@ -25,9 +25,9 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 **Purpose**: dependências e configuração
 
-- [ ] T001 Instalar `class-validator` (0.15) e `class-transformer` (0.5) como dependências e `@axe-core/playwright` como dependência de desenvolvimento em `package.json` e `package-lock.json`; repetir as duas primeiras nas dependências de `apps/api/package.json`; declarar `"engines": { "node": ">=24.15.0" }` em `package.json`
-- [ ] T002 [P] Ignorar `data/` e `tmp/` em `.gitignore`, pois os bancos SQLite contêm dados pessoais
-- [ ] T003 [P] Usar `npx nx run frontend:serve` como `webServer` também em CI em `apps/frontend-e2e/playwright.config.mts`, pois `serve-static` não sobe a API nem encaminha `/api`
+- [X] T001 Instalar `class-validator` (0.15) e `class-transformer` (0.5) como dependências e `@axe-core/playwright` como dependência de desenvolvimento em `package.json` e `package-lock.json`; repetir as duas primeiras nas dependências de `apps/api/package.json`; declarar `"engines": { "node": ">=24.15.0" }` em `package.json`
+- [X] T002 [P] Ignorar `data/` e `tmp/` em `.gitignore`, pois os bancos SQLite contêm dados pessoais
+- [X] T003 [P] Usar `npx nx run frontend:serve` como `webServer` também em CI em `apps/frontend-e2e/playwright.config.mts`, pois `serve-static` não sobe a API nem encaminha `/api`
 
 ---
 
@@ -37,14 +37,14 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 **⚠️ CRITICAL**: nenhuma história começa antes do fim desta fase
 
-- [ ] T004 [P] Criar em `shared-types/src/lib/submission.dto.ts` os tipos `NewSpeakerDTO` (`Omit<SpeakerDTO, 'id'>`), `SubmissionReceiptDTO` (`Pick<SpeakerDTO, 'id'>`), `SubmissionFieldError` (`{ field: string; messages: string[] }`) e `SubmissionErrorDTO` (`{ statusCode: number; message: string; errors: SubmissionFieldError[] }`), sem alterar `speaker.dto.ts`
-- [ ] T005 [P] Escrever testes Jest em `shared-types/src/lib/submission-rules.spec.ts`: nome com 1, 2, 100 e 101 caracteres; título com 4, 5, 150 e 151; e-mail com 254 e 255, sem `@`, sem domínio e com `a@b..c`; só espaços, acentos, apóstrofos, quebra de linha e emojis contados como um ponto de código
-- [ ] T006 Criar em `shared-types/src/lib/submission-rules.ts` a função que remove espaços das pontas e, para cada campo, `pattern` e `message` em pt-BR: nome `/^.{2,100}$/u` ("obrigatório, 2 a 100 caracteres"), título `/^.{5,150}$/u` ("obrigatório, 5 a 150 caracteres") e e-mail `/^(?=.{1,254}$)[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/u` ("obrigatório, até 254 caracteres, formato `local@dominio.tld`"); fazer T005 passar
-- [ ] T007 Exportar os arquivos de T004 e T006 em `shared-types/src/index.ts` e remover `shared-types/src/lib/shared-types.ts` e `shared-types/src/lib/shared-types.spec.ts`
-- [ ] T008 [P] Remover `apps/api/src/app/app.controller.ts`, `app.controller.spec.ts`, `app.service.ts`, `app.service.spec.ts` e `apps/api-e2e/src/api/api.spec.ts`, retirando as referências de `apps/api/src/app/app.module.ts`
-- [ ] T009 [P] Definir em `apps/frontend/src/styles.css` os tokens de cor, espaçamento e tipografia como propriedades CSS, com contraste WCAG 2.2 AA e foco visível global; usar `lang="pt-BR"` e o título "Submeter palestra" em `apps/frontend/src/index.html`
-- [ ] T010 [P] Adicionar `provideHttpClient()` em `apps/frontend/src/app/app.config.ts`
-- [ ] T011 [P] Remover `apps/frontend/src/app/nx-welcome.ts` e `apps/frontend-e2e/src/example.spec.ts`; deixar `apps/frontend/src/app/app.ts` e `app.html` só com o `<main>` e o `router-outlet`; adaptar `apps/frontend/src/app/app.spec.ts` para verificar o `<main>`
+- [X] T004 [P] Criar em `shared-types/src/lib/submission.dto.ts` os tipos `NewSpeakerDTO` (`Omit<SpeakerDTO, 'id'>`), `SubmissionReceiptDTO` (`Pick<SpeakerDTO, 'id'>`), `SubmissionFieldError` (`{ field: string; messages: string[] }`) e `SubmissionErrorDTO` (`{ statusCode: number; message: string; errors: SubmissionFieldError[] }`), sem alterar `speaker.dto.ts`
+- [X] T005 [P] Escrever testes Jest em `shared-types/src/lib/submission-rules.spec.ts`: nome com 1, 2, 100 e 101 caracteres; título com 4, 5, 150 e 151; e-mail com 254 e 255, sem `@`, sem domínio e com `a@b..c`; só espaços, acentos, apóstrofos, quebra de linha e emojis contados como um ponto de código
+- [X] T006 Criar em `shared-types/src/lib/submission-rules.ts` a função que remove espaços das pontas e, para cada campo, `pattern` e `message` em pt-BR: nome `/^.{2,100}$/u` ("obrigatório, 2 a 100 caracteres"), título `/^.{5,150}$/u` ("obrigatório, 5 a 150 caracteres") e e-mail `/^(?=.{1,254}$)[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/u` ("obrigatório, até 254 caracteres, formato `local@dominio.tld`"); fazer T005 passar
+- [X] T007 Exportar os arquivos de T004 e T006 em `shared-types/src/index.ts` e remover `shared-types/src/lib/shared-types.ts` e `shared-types/src/lib/shared-types.spec.ts`
+- [X] T008 [P] Remover `apps/api/src/app/app.controller.ts`, `app.controller.spec.ts`, `app.service.ts`, `app.service.spec.ts` e `apps/api-e2e/src/api/api.spec.ts`, retirando as referências de `apps/api/src/app/app.module.ts`
+- [X] T009 [P] Definir em `apps/frontend/src/styles.css` os tokens de cor, espaçamento e tipografia como propriedades CSS, com contraste WCAG 2.2 AA e foco visível global; usar `lang="pt-BR"` e o título "Submeter palestra" em `apps/frontend/src/index.html`
+- [X] T010 [P] Adicionar `provideHttpClient()` em `apps/frontend/src/app/app.config.ts`
+- [X] T011 [P] Remover `apps/frontend/src/app/nx-welcome.ts` e `apps/frontend-e2e/src/example.spec.ts`; deixar `apps/frontend/src/app/app.ts` e `app.html` só com o `<main>` e o `router-outlet`; adaptar `apps/frontend/src/app/app.spec.ts` para verificar o `<main>`
 
 **Checkpoint**: `lint`, `test` e `build` passam, executados em comandos separados ([research.md](research.md), item 10)
 
