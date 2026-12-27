@@ -65,7 +65,7 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 - [X] T014 [P] [US1] Testar em `apps/frontend/src/app/submission/submission.service.spec.ts`, com `HttpTestingController`, o `POST /api/submissions` com valores sem espaços nas pontas e o retorno do `id`
 - [X] T015 [P] [US1] Testar com Vitest em `apps/frontend/src/app/submission/submission-page.spec.ts`: **estado inicial dos Signals** (textos vazios, `isGDE` `false`, envio `idle`) sem erros visíveis; **botão bloqueado** no início, com cada campo inválido e durante o envio, e liberado quando válido; envio duplo gera uma única requisição; confirmação com `id`; "Submeter outra palestra" restaura o estado inicial
 - [X] T016 [P] [US1] Testar em `apps/api-e2e/src/api/submissions.spec.ts` o 201 com dados válidos e o 400 com e-mail inválido na API em execução
-- [ ] T017 [P] [US1] Testar em `apps/frontend-e2e/src/submission.spec.ts` a jornada: abrir `/`, preencher, enviar, ver o identificador e iniciar outra submissão
+- [X] T017 [P] [US1] Testar em `apps/frontend-e2e/src/submission.spec.ts` a jornada: abrir `/`, preencher, enviar, ver o identificador e iniciar outra submissão
 
 ### Implementation for User Story 1
 
@@ -93,7 +93,7 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 - [X] T026 [P] [US2] Ampliar `apps/frontend/src/app/submission/submission.service.spec.ts`: 400 com e sem `errors`, 500, falha de rede e tempo esgotado em 15 s
 - [X] T027 [P] [US2] Ampliar `apps/frontend/src/app/submission/submission-page.spec.ts`: erro só após sair do campo, desaparecimento ao corrigir, erros da API junto aos campos, dados mantidos, nova tentativa após falha e texto com marcação exibido como texto comum
 - [X] T028 [P] [US2] Ampliar `apps/api-e2e/src/api/submissions.spec.ts` com o formato de `SubmissionErrorDTO` e a recusa de propriedade não prevista
-- [ ] T029 [P] [US2] Ampliar `apps/frontend-e2e/src/submission.spec.ts` com correção de um campo e com falha de rede seguida de nova tentativa bem-sucedida
+- [X] T029 [P] [US2] Ampliar `apps/frontend-e2e/src/submission.spec.ts` com correção de um campo e com falha de rede seguida de nova tentativa bem-sucedida
 
 ### Implementation for User Story 2
 
@@ -115,12 +115,12 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 ### Tests for User Story 3
 
 - [X] T034 [P] [US3] Ampliar `apps/frontend/src/app/submission/submission-page.spec.ts`: `role="status"` presente antes do envio, `aria-busy` durante o envio e foco no título da confirmação, no alerta de falha e no campo Nome ao recomeçar
-- [ ] T035 [P] [US3] Criar `apps/frontend-e2e/src/submission-accessibility.spec.ts`: jornada com correção de erro só com teclado, axe com regras WCAG A e AA até 2.2 nos estados inicial, com erro, enviando, sucesso e falha, e ausência de rolagem horizontal em 320 px
+- [X] T035 [P] [US3] Criar `apps/frontend-e2e/src/submission-accessibility.spec.ts`: jornada com correção de erro só com teclado, axe com regras WCAG A e AA até 2.2 nos estados inicial, com erro, enviando, sucesso e falha, e ausência de rolagem horizontal em 320 px
 
 ### Implementation for User Story 3
 
 - [X] T036 [US3] Implementar em `apps/frontend/src/app/submission/submission-page.ts` e `submission-page.html` a região de status permanente, `aria-busy` e a movimentação de foco definidas em [contracts/submission-page.md](contracts/submission-page.md)
-- [ ] T037 [US3] Corrigir em `apps/frontend/src/app/submission/submission-page.html`, `submission-page.css` e `apps/frontend/src/styles.css` os problemas apontados por T035
+- [X] T037 [US3] Corrigir em `apps/frontend/src/app/submission/submission-page.html`, `submission-page.css` e `apps/frontend/src/styles.css` os problemas apontados por T035
 - [ ] T038 [US3] Concluir manualmente a jornada com leitor de tela (NVDA ou equivalente) e registrar ferramenta, navegador e resultado em `specs/001-add-cfp-feature/quickstart.md`; exige uma pessoa
 
 **Checkpoint**: as três histórias estão completas
@@ -129,10 +129,10 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T039 [P] Atualizar `shared-types/README.md` com a finalidade da biblioteca e os contratos exportados
-- [ ] T040 Executar `npx nx run-many -t lint`, `-t test` e `-t build` em comandos separados e confirmar os orçamentos de `apps/frontend/project.json`
-- [ ] T041 Executar `api-e2e` e `frontend-e2e`, um de cada vez, com `CFP_DATABASE_PATH` próprio, conforme `specs/001-add-cfp-feature/quickstart.md`; Firefox e WebKit exigem `npx playwright install`
-- [ ] T042 Executar a validação manual de `specs/001-add-cfp-feature/quickstart.md`, incluindo reinício da API, e medir 100 envios válidos, com 95% confirmados em até 2 s (SC-005)
+- [X] T039 [P] Atualizar `shared-types/README.md` com a finalidade da biblioteca e os contratos exportados
+- [X] T040 Executar `npx nx run-many -t lint`, `-t test` e `-t build` em comandos separados e confirmar os orçamentos de `apps/frontend/project.json`
+- [X] T041 Executar `api-e2e` e `frontend-e2e`, um de cada vez, com `CFP_DATABASE_PATH` próprio, conforme `specs/001-add-cfp-feature/quickstart.md`; Firefox e WebKit exigem `npx playwright install`
+- [X] T042 Executar a validação manual de `specs/001-add-cfp-feature/quickstart.md`, incluindo reinício da API, e medir 100 envios válidos, com 95% confirmados em até 2 s (SC-005)
 
 ---
 
@@ -209,3 +209,15 @@ O MVP já valida os dados na API e usa rótulos e semântica acessíveis. Antes 
 
 - SC-001 e SC-002 dependem de teste com pessoas e não são comprovados por estas tarefas.
 - Encerrar os servidores de desenvolvimento antes dos e2e, para não reutilizar uma API ligada ao banco de desenvolvimento.
+
+---
+
+## Phase 7: Convergence
+
+- [X] T043 CRITICAL: criar `apps/frontend-e2e/src/submission.spec.ts` com a jornada principal: abrir `/`, preencher, enviar, ver o identificador e iniciar outra submissão; conclui T017, per Constitution IV, US1/AC2 e US1/AC4 (missing)
+- [X] T044 Ampliar `apps/frontend-e2e/src/submission.spec.ts` com a correção de um campo e com falha de rede seguida de nova tentativa bem-sucedida, com os dados mantidos; conclui T029 e depende de T043, per US2/AC2 e US2/AC4 (missing)
+- [X] T045 Criar `apps/frontend-e2e/src/submission-accessibility.spec.ts` com a jornada só com teclado, axe com regras WCAG A e AA até 2.2 nos estados inicial, com erro, enviando, sucesso e falha, e ausência de rolagem horizontal em 320 px; corrigir na página os problemas encontrados; conclui T035 e T037, per FR-013 e SC-006 (missing)
+- [X] T046 Executar `api-e2e` e `frontend-e2e`, um de cada vez, com `CFP_DATABASE_PATH` próprio e sem servidores de desenvolvimento abertos, e corrigir as falhas; conclui T041 e depende de T043 a T045, per plan: Test Strategy (partial)
+- [ ] T047 Concluir a jornada com leitor de tela (NVDA ou equivalente) e registrar ferramenta, navegador e resultado em `specs/001-add-cfp-feature/quickstart.md`; exige uma pessoa; conclui T038 e depende de T045, per US3/AC2, US3/AC3, US3/AC4 e SC-006 (missing)
+- [X] T048 Executar a validação manual de `specs/001-add-cfp-feature/quickstart.md`, incluindo reinício da API, e medir 100 envios válidos, com 95% confirmados em até 2 s; conclui T042, per SC-005 (missing)
+- [X] T049 Substituir o texto gerado de `shared-types/README.md` pela finalidade da biblioteca e pelos contratos exportados; conclui T039, per plan: shared-types (partial)

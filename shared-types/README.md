@@ -1,11 +1,41 @@
 # shared-types
 
-This library was generated with [Nx](https://nx.dev).
+Contratos e regras de validação compartilhados entre a API (`apps/api`) e a página (`apps/frontend`). É a única definição do que trafega entre as duas: nenhuma delas deve redeclarar esses tipos.
 
-## Building
+A biblioteca não depende de Angular, NestJS nem de APIs exclusivas do navegador ou do Node.
 
-Run `nx build shared-types` to build the library.
+## Uso
 
-## Running unit tests
+Importe sempre pela entrada pública:
 
-Run `nx test shared-types` to execute the unit tests via [Jest](https://jestjs.io).
+```ts
+import { SUBMISSION_RULES, type NewSpeakerDTO } from 'shared-types';
+```
+
+## Contratos
+
+| Exportação | Finalidade |
+|------------|------------|
+| `SpeakerDTO` | Proposta completa: `id`, `name`, `email`, `talkTitle` e `isGDE` |
+| `NewSpeakerDTO` | Corpo enviado em `POST /api/submissions`: `SpeakerDTO` sem o `id`, que é atribuído pela API |
+| `SubmissionReceiptDTO` | Resposta de uma proposta aceita: somente o `id`, sem dados pessoais |
+| `SubmissionErrorDTO` | Resposta de uma proposta recusada (400) |
+| `SubmissionFieldError` | Mensagens de um campo dentro de `SubmissionErrorDTO` |
+
+## Regras
+
+| Exportação | Finalidade |
+|------------|------------|
+| `SUBMISSION_RULES` | `pattern` e `message` de `name`, `email` e `talkTitle` |
+| `trimSubmissionText` | Remove os espaços das pontas; aplique antes de testar o `pattern` |
+| `SubmissionTextRule`, `SubmissionTextField` | Tipos das regras e dos campos de texto |
+
+A API e a página aplicam as mesmas regras. Ao mudar um contrato ou uma regra, atualize os dois lados na mesma alteração.
+
+## Comandos
+
+```powershell
+npx nx lint shared-types
+npx nx test shared-types
+npx nx build shared-types
+```

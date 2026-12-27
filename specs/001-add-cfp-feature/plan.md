@@ -140,5 +140,5 @@ SC-001 e SC-002 exigem teste com pessoas, e a revisão com leitor de tela é man
 ## Risks
 
 - `node:sqlite` ainda é *release candidate*: uso isolado no repositório e versão mínima do Node declarada em `engines`.
-- `frontend:test` já falha quando `lint`, `test` e `build` rodam juntos em paralelo: executar em comandos separados ([research.md](research.md), item 10).
+- No Windows, `frontend:test` falha quando o diretório atual usa a letra do drive em minúscula (`d:\`): executar a partir de `D:\` ([research.md](research.md), item 10).
 - Uma resposta perdida seguida de nova tentativa pode criar duas propostas: limite aceito ([research.md](research.md), item 9).
