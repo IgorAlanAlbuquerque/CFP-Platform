@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { APP_FILTER } from '@nestjs/core';
+import { MalformedJsonFilter } from './malformed-json.filter';
+import { SubmissionsModule } from './submissions/submissions.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [SubmissionsModule],
+  providers: [{ provide: APP_FILTER, useClass: MalformedJsonFilter }],
 })
 export class AppModule {}

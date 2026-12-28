@@ -5,3 +5,11 @@ dist
 .angular
 
 __screenshots__/
+
+# Bancos SQLite locais: contêm dados pessoais
+data/
+tmp/
+
+coverage/
+*.log
+.env*

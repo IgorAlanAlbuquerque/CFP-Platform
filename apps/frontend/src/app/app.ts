@@ -1,13 +1,35 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+} from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterOutlet],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected title = 'frontend';
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private isFirstPage = true;
+
+  /**
+   * The link that was followed is gone, so the focus goes to the new page's
+   * title. The first page is left to the browser.
+   */
+  protected focusTitle(): void {
+    if (this.isFirstPage) {
+      this.isFirstPage = false;
+      return;
+    }
+    afterNextRender(
+      { write: () => this.host.nativeElement.querySelector('h1')?.focus() },
+      { injector: this.injector },
+    );
+  }
 }
