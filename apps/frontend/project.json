@@ -65,7 +65,13 @@
         }
       },
       "dependsOn": [
-        "api:serve"
+        {
+          "projects": [
+            "api"
+          ],
+          "target": "serve",
+          "waitFor": "ready"
+        }
       ],
       "options": {
         "proxyConfig": "apps/frontend/proxy.conf.json"

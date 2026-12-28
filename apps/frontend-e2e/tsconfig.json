@@ -5,6 +5,7 @@
     "outDir": "../../dist/out-tsc",
     "sourceMap": false,
     "types": [
+      "cypress",
       "node"
     ],
     "strict": true,
