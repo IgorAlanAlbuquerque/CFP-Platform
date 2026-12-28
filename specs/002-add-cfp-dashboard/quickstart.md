@@ -24,7 +24,7 @@ npx nx serve frontend
 ```
 
 1. **Vazio**: com o banco novo, abra `http://localhost:4200/dashboard`. Aparece "Ainda não há palestras submetidas."
-2. **Jornada**: use "Submeter palestra", envie uma proposta e, na confirmação, use "Ver palestras submetidas". A proposta aparece com o total "1 palestra submetida".
+2. **Jornada**: no menu, use "Cadastro de Palestra", envie uma proposta e, na confirmação, use "Dashboard". A proposta aparece com o total "1 palestra submetida".
 3. **Ordem**: envie outra. Ela aparece em primeiro lugar.
 4. **Sem e-mail**: deve imprimir `200` e itens apenas com `id`, `name`, `talkTitle` e `isGDE`:
 

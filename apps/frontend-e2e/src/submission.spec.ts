@@ -20,7 +20,7 @@ async function fillValid(page: Page): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/talks/new');
 });
 
 test('submits a talk, shows its id and starts another one', async ({

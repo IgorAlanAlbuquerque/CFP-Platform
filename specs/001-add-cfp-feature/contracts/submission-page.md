@@ -1,6 +1,6 @@
 # Contract: Página de Submissão
 
-Rota `/`, em `pt-BR`.
+Rota `/talks/new`, em `pt-BR`. A rota `/` redireciona para ela.
 
 | Elemento | Nome acessível | Comportamento |
 |----------|----------------|---------------|

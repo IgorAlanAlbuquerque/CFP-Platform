@@ -18,6 +18,11 @@ input {
   color: inherit;
 }
 
+input:focus {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 input:not([type='checkbox']) {
   width: 100%;
   padding: var(--space-2);

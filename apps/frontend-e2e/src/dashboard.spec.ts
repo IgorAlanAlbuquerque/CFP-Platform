@@ -68,24 +68,24 @@ test('goes to the dashboard and back without submitting anything', async ({
       posts.push(request.url());
     }
   });
-  await page.goto('/');
+  await page.goto('/talks/new');
   await page.getByLabel('Nome').fill('Ana Souza');
 
-  await page.getByRole('link', { name: 'Ver palestras submetidas' }).click();
+  await page.getByRole('link', { name: 'Dashboard' }).click();
   await expect(page).toHaveURL('/dashboard');
   await expect(
     page.getByRole('heading', { level: 1, name: 'Palestras submetidas' }),
   ).toBeFocused();
 
-  await page.getByRole('link', { name: 'Submeter palestra' }).click();
-  await expect(page).toHaveURL('/');
+  await page.getByRole('link', { name: 'Cadastro de Palestra' }).click();
+  await expect(page).toHaveURL('/talks/new');
   await expect(page.getByLabel('Nome')).toHaveValue('');
   expect(posts).toEqual([]);
 });
 
 test('shows a submission just confirmed', async ({ page }) => {
   const title = uniqueTitle('Recém-enviada');
-  await page.goto('/');
+  await page.goto('/talks/new');
   await page.getByLabel('Nome').fill('Ana Souza');
   await page.getByLabel('E-mail').fill('ana@example.com');
   await page.getByLabel('Título da palestra').fill(title);
@@ -94,7 +94,7 @@ test('shows a submission just confirmed', async ({ page }) => {
     page.getByRole('heading', { name: 'Proposta recebida' }),
   ).toBeVisible();
 
-  await page.getByRole('link', { name: 'Ver palestras submetidas' }).click();
+  await page.getByRole('link', { name: 'Dashboard' }).click();
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
 });
 

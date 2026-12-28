@@ -58,7 +58,7 @@ const STATES = {
 
 for (const [state, reach] of Object.entries(STATES)) {
   test(`has no WCAG A or AA violation: ${state}`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/talks/new');
     await reach(page);
 
     const { violations } = await new AxeBuilder({ page })
@@ -69,7 +69,7 @@ for (const [state, reach] of Object.entries(STATES)) {
 
   test(`does not scroll sideways at 320 px: ${state}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/');
+    await page.goto('/talks/new');
     await reach(page);
 
     const { content, visible } = await page.evaluate(() => ({
@@ -93,8 +93,20 @@ test('completes a submission, correcting an error, using only the keyboard', asy
   const title = page.getByLabel('Título da palestra');
   const gde = page.getByLabel('Sou Google Developer Expert (GDE)');
 
-  await page.goto('/');
+  await page.goto('/talks/new');
   await expect(sendButton(page)).toBeVisible();
+
+  // The global menu comes first in the tab order.
+  await keyboard.press('Tab');
+  await expectVisibleFocus(
+    page.getByRole('link', { name: 'Cadastro de Evento' }),
+  );
+  await keyboard.press('Tab');
+  await expectVisibleFocus(
+    page.getByRole('link', { name: 'Cadastro de Palestra' }),
+  );
+  await keyboard.press('Tab');
+  await expectVisibleFocus(page.getByRole('link', { name: 'Dashboard' }));
 
   await keyboard.press('Tab');
   await expectVisibleFocus(name);

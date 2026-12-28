@@ -10,7 +10,6 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { timeout } from 'rxjs';
 import type { SubmissionSummaryDTO } from 'shared-types';
 
@@ -19,7 +18,7 @@ const TIMEOUT_MS = 15_000;
 type Situation = 'loading' | 'loaded' | 'error';
 
 @Component({
-  imports: [RouterLink],
+  imports: [],
   selector: 'app-cfp-dashboard',
   templateUrl: './cfp-dashboard.component.html',
   styleUrls: ['../shared/page.css', './cfp-dashboard.component.css'],

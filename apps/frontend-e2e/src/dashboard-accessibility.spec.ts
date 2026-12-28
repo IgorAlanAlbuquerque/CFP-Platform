@@ -81,16 +81,14 @@ test('goes to the dashboard, recovers from a failure and returns using only the 
     await expect(target).toHaveCSS('outline-style', 'solid');
   };
   await page.route(API, (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/talks/new');
   await expect(page.getByLabel('Nome')).toBeVisible();
 
-  // Three text fields, the GDE option and, as sending is blocked, the link.
-  for (let press = 0; press < 5; press++) {
+  // The global menu comes first in the tab order.
+  for (let press = 0; press < 3; press++) {
     await keyboard.press('Tab');
   }
-  await expectVisibleFocus(
-    page.getByRole('link', { name: 'Ver palestras submetidas' }),
-  );
+  await expectVisibleFocus(page.getByRole('link', { name: 'Dashboard' }));
   await keyboard.press('Enter');
 
   const title = page.getByRole('heading', { name: 'Palestras submetidas' });
@@ -107,8 +105,14 @@ test('goes to the dashboard, recovers from a failure and returns using only the 
   await expect(title).toBeFocused();
   await expect(status(page)).toHaveText('2 palestras submetidas');
 
-  await keyboard.press('Tab');
-  await expectVisibleFocus(page.getByRole('link', { name: 'Submeter palestra' }));
+  const talksLink = page.getByRole('link', { name: 'Cadastro de Palestra' });
+  for (let press = 0; press < 3; press++) {
+    await keyboard.press('Tab');
+    if (await talksLink.evaluate((link) => link === document.activeElement)) {
+      break;
+    }
+  }
+  await expectVisibleFocus(talksLink);
   await keyboard.press('Enter');
   await expect(
     page.getByRole('heading', { name: 'Submeter palestra' }),
