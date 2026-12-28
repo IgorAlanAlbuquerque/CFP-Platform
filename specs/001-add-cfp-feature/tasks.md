@@ -60,22 +60,22 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 > Escrever primeiro e confirmar que falham antes da implementação
 
-- [ ] T012 [P] [US1] Testar em `apps/api/src/app/submissions/submissions.repository.spec.ts`, com arquivo temporário: gravação dos campos com UUID, dados e `id` mantidos após fechar e reabrir, `isGDE` nos dois valores, duas propostas com o mesmo e-mail e texto com aspas e SQL gravado literalmente
-- [ ] T013 [P] [US1] Testar em `apps/api/src/app/submissions/submissions.controller.spec.ts`, com a aplicação Nest em porta livre, prefixo `/api`, banco temporário e `axios`: 201 com corpo contendo apenas `id` e exatamente um registro sem espaços nas pontas; 400 sem registro para campo ausente, e-mail inválido, `isGDE: "true"` e `id` enviado pelo cliente
-- [ ] T014 [P] [US1] Testar em `apps/frontend/src/app/submission/submission.service.spec.ts`, com `HttpTestingController`, o `POST /api/submissions` com valores sem espaços nas pontas e o retorno do `id`
-- [ ] T015 [P] [US1] Testar com Vitest em `apps/frontend/src/app/submission/submission-page.spec.ts`: **estado inicial dos Signals** (textos vazios, `isGDE` `false`, envio `idle`) sem erros visíveis; **botão bloqueado** no início, com cada campo inválido e durante o envio, e liberado quando válido; envio duplo gera uma única requisição; confirmação com `id`; "Submeter outra palestra" restaura o estado inicial
-- [ ] T016 [P] [US1] Testar em `apps/api-e2e/src/api/submissions.spec.ts` o 201 com dados válidos e o 400 com e-mail inválido na API em execução
-- [ ] T017 [P] [US1] Testar em `apps/frontend-e2e/src/submission.spec.ts` a jornada: abrir `/`, preencher, enviar, ver o identificador e iniciar outra submissão
+- [X] T012 [P] [US1] Testar em `apps/api/src/app/submissions/submissions.repository.spec.ts`, com arquivo temporário: gravação dos campos com UUID, dados e `id` mantidos após fechar e reabrir, `isGDE` nos dois valores, duas propostas com o mesmo e-mail e texto com aspas e SQL gravado literalmente
+- [X] T013 [P] [US1] Testar em `apps/api/src/app/submissions/submissions.controller.spec.ts`, com a aplicação Nest em porta livre, prefixo `/api`, banco temporário e `axios`: 201 com corpo contendo apenas `id` e exatamente um registro sem espaços nas pontas; 400 sem registro para campo ausente, e-mail inválido, `isGDE: "true"` e `id` enviado pelo cliente
+- [X] T014 [P] [US1] Testar em `apps/frontend/src/app/submission/submission.service.spec.ts`, com `HttpTestingController`, o `POST /api/submissions` com valores sem espaços nas pontas e o retorno do `id`
+- [X] T015 [P] [US1] Testar com Vitest em `apps/frontend/src/app/submission/submission-page.spec.ts`: **estado inicial dos Signals** (textos vazios, `isGDE` `false`, envio `idle`) sem erros visíveis; **botão bloqueado** no início, com cada campo inválido e durante o envio, e liberado quando válido; envio duplo gera uma única requisição; confirmação com `id`; "Submeter outra palestra" restaura o estado inicial
+- [X] T016 [P] [US1] Testar em `apps/api-e2e/src/api/submissions.spec.ts` o 201 com dados válidos e o 400 com e-mail inválido na API em execução
+- [X] T017 [P] [US1] Testar em `apps/frontend-e2e/src/submission.spec.ts` a jornada: abrir `/`, preencher, enviar, ver o identificador e iniciar outra submissão
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Criar `apps/api/src/app/submissions/create-submission.dto.ts`: classe que implementa `NewSpeakerDTO`, com `@Transform` que remove espaços somente de strings, `@Matches` com os padrões e mensagens de `shared-types` em `name`, `email` e `talkTitle`, e `@IsBoolean` em `isGDE` ("obrigatório na API")
-- [ ] T019 [P] [US1] Criar `apps/api/src/app/submissions/submission-validation.pipe.ts`: `ValidationPipe` com `whitelist`, `forbidNonWhitelisted`, `forbidUnknownValues` e `transform` ativos, sem conversão implícita de tipos
-- [ ] T020 [P] [US1] Criar `apps/api/src/app/submissions/submissions.repository.ts` com `node:sqlite`: arquivo em `CFP_DATABASE_PATH` ou `data/cfp.sqlite`, pasta criada se faltar, tabela `submissions` em modo `STRICT` (`id TEXT PRIMARY KEY`, `name TEXT NOT NULL`, `email TEXT NOT NULL`, `talk_title TEXT NOT NULL`, `is_gde INTEGER NOT NULL CHECK (is_gde IN (0, 1))`), `INSERT` com parâmetros vinculados, `id` de `randomUUID()` e conexão fechada ao destruir o módulo
-- [ ] T021 [US1] Criar `apps/api/src/app/submissions/submissions.controller.ts`, com `POST submissions` recebendo `@Body()` com o pipe de T019 e devolvendo só `{ id }` após a gravação, e `submissions.module.ts`; importar o módulo em `apps/api/src/app/app.module.ts` e chamar `enableShutdownHooks()` em `apps/api/src/main.ts` (depende de T018, T019 e T020)
-- [ ] T022 [P] [US1] Criar `apps/frontend/src/app/submission/submission.service.ts`, que remove os espaços das pontas com a função de `shared-types` e envia o `POST`
-- [ ] T023 [US1] Criar o componente standalone `apps/frontend/src/app/submission/submission-page.ts`, `submission-page.html` e `submission-page.css` com Signal Forms, `validate()` usando as regras de `shared-types`, estado do envio em `signal` e bloqueio em `computed`; seguir os nomes acessíveis, `autocomplete`, texto de ajuda e estados de envio e sucesso de [contracts/submission-page.md](contracts/submission-page.md); usar somente os tokens de T009 e funcionar a partir de 320 px; em qualquer falha, manter os dados, liberar o envio e exibir uma mensagem genérica (depende de T022)
-- [ ] T024 [US1] Associar a rota `''` à página em `apps/frontend/src/app/app.routes.ts` (depende de T023)
+- [X] T018 [P] [US1] Criar `apps/api/src/app/submissions/create-submission.dto.ts`: classe que implementa `NewSpeakerDTO`, com `@Transform` que remove espaços somente de strings, `@Matches` com os padrões e mensagens de `shared-types` em `name`, `email` e `talkTitle`, e `@IsBoolean` em `isGDE` ("obrigatório na API")
+- [X] T019 [P] [US1] Criar `apps/api/src/app/submissions/submission-validation.pipe.ts`: `ValidationPipe` com `whitelist`, `forbidNonWhitelisted`, `forbidUnknownValues` e `transform` ativos, sem conversão implícita de tipos
+- [X] T020 [P] [US1] Criar `apps/api/src/app/submissions/submissions.repository.ts` com `node:sqlite`: arquivo em `CFP_DATABASE_PATH` ou `data/cfp.sqlite`, pasta criada se faltar, tabela `submissions` em modo `STRICT` (`id TEXT PRIMARY KEY`, `name TEXT NOT NULL`, `email TEXT NOT NULL`, `talk_title TEXT NOT NULL`, `is_gde INTEGER NOT NULL CHECK (is_gde IN (0, 1))`), `INSERT` com parâmetros vinculados, `id` de `randomUUID()` e conexão fechada ao destruir o módulo
+- [X] T021 [US1] Criar `apps/api/src/app/submissions/submissions.controller.ts`, com `POST submissions` recebendo `@Body()` com o pipe de T019 e devolvendo só `{ id }` após a gravação, e `submissions.module.ts`; importar o módulo em `apps/api/src/app/app.module.ts` e chamar `enableShutdownHooks()` em `apps/api/src/main.ts` (depende de T018, T019 e T020)
+- [X] T022 [P] [US1] Criar `apps/frontend/src/app/submission/submission.service.ts`, que remove os espaços das pontas com a função de `shared-types` e envia o `POST`
+- [X] T023 [US1] Criar o componente standalone `apps/frontend/src/app/submission/submission-page.ts`, `submission-page.html` e `submission-page.css` com Signal Forms, `validate()` usando as regras de `shared-types`, estado do envio em `signal` e bloqueio em `computed`; seguir os nomes acessíveis, `autocomplete`, texto de ajuda e estados de envio e sucesso de [contracts/submission-page.md](contracts/submission-page.md); usar somente os tokens de T009 e funcionar a partir de 320 px; em qualquer falha, manter os dados, liberar o envio e exibir uma mensagem genérica (depende de T022)
+- [X] T024 [US1] Associar a rota `''` à página em `apps/frontend/src/app/app.routes.ts` (depende de T023)
 
 **Checkpoint**: T012 a T017 passam; o MVP pode ser demonstrado
 
@@ -89,18 +89,18 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 ### Tests for User Story 2
 
-- [ ] T025 [P] [US2] Ampliar `apps/api/src/app/submissions/submissions.controller.spec.ts` com **400** e nenhum registro para todas as linhas da tabela de recusas de [contracts/submissions-api.md](contracts/submissions-api.md), incluindo `null`, só espaços, `isGDE: 1`, corpo ausente, `{}`, `[]` e JSON malformado; verificar `errors` por campo sem os valores recebidos; verificar 500 genérico em falha de gravação, sem nome, e-mail ou título no log
-- [ ] T026 [P] [US2] Ampliar `apps/frontend/src/app/submission/submission.service.spec.ts`: 400 com e sem `errors`, 500, falha de rede e tempo esgotado em 15 s
-- [ ] T027 [P] [US2] Ampliar `apps/frontend/src/app/submission/submission-page.spec.ts`: erro só após sair do campo, desaparecimento ao corrigir, erros da API junto aos campos, dados mantidos, nova tentativa após falha e texto com marcação exibido como texto comum
-- [ ] T028 [P] [US2] Ampliar `apps/api-e2e/src/api/submissions.spec.ts` com o formato de `SubmissionErrorDTO` e a recusa de propriedade não prevista
-- [ ] T029 [P] [US2] Ampliar `apps/frontend-e2e/src/submission.spec.ts` com correção de um campo e com falha de rede seguida de nova tentativa bem-sucedida
+- [X] T025 [P] [US2] Ampliar `apps/api/src/app/submissions/submissions.controller.spec.ts` com **400** e nenhum registro para todas as linhas da tabela de recusas de [contracts/submissions-api.md](contracts/submissions-api.md), incluindo `null`, só espaços, `isGDE: 1`, corpo ausente, `{}`, `[]` e JSON malformado; verificar `errors` por campo sem os valores recebidos; verificar 500 genérico em falha de gravação, sem nome, e-mail ou título no log
+- [X] T026 [P] [US2] Ampliar `apps/frontend/src/app/submission/submission.service.spec.ts`: 400 com e sem `errors`, 500, falha de rede e tempo esgotado em 15 s
+- [X] T027 [P] [US2] Ampliar `apps/frontend/src/app/submission/submission-page.spec.ts`: erro só após sair do campo, desaparecimento ao corrigir, erros da API junto aos campos, dados mantidos, nova tentativa após falha e texto com marcação exibido como texto comum
+- [X] T028 [P] [US2] Ampliar `apps/api-e2e/src/api/submissions.spec.ts` com o formato de `SubmissionErrorDTO` e a recusa de propriedade não prevista
+- [X] T029 [P] [US2] Ampliar `apps/frontend-e2e/src/submission.spec.ts` com correção de um campo e com falha de rede seguida de nova tentativa bem-sucedida
 
 ### Implementation for User Story 2
 
-- [ ] T030 [P] [US2] Adicionar a `apps/api/src/app/submissions/submission-validation.pipe.ts` um `exceptionFactory` que produza `SubmissionErrorDTO` com `message` "Dados da submissão inválidos." e mensagens em pt-BR por campo, inclusive para propriedade não prevista, sem repetir valores
-- [ ] T031 [P] [US2] Garantir em `apps/api/src/app/submissions/submissions.repository.ts` que a falha de gravação seja relançada como erro sem dados da proposta, resultando em 500 genérico
-- [ ] T032 [P] [US2] Converter em `apps/frontend/src/app/submission/submission.service.ts` as falhas em um resultado tipado (recusa com erros por campo ou indisponibilidade), com limite de 15 s
-- [ ] T033 [US2] Exibir em `apps/frontend/src/app/submission/submission-page.ts`, `submission-page.html` e `submission-page.css` as mensagens por campo com `aria-invalid` e `aria-describedby`, e a falha de envio em `role="alert"`; remover o erro da API quando o campo for alterado (depende de T032)
+- [X] T030 [P] [US2] Adicionar a `apps/api/src/app/submissions/submission-validation.pipe.ts` um `exceptionFactory` que produza `SubmissionErrorDTO` com `message` "Dados da submissão inválidos." e mensagens em pt-BR por campo, inclusive para propriedade não prevista, sem repetir valores
+- [X] T031 [P] [US2] Garantir em `apps/api/src/app/submissions/submissions.repository.ts` que a falha de gravação seja relançada como erro sem dados da proposta, resultando em 500 genérico
+- [X] T032 [P] [US2] Converter em `apps/frontend/src/app/submission/submission.service.ts` as falhas em um resultado tipado (recusa com erros por campo ou indisponibilidade), com limite de 15 s
+- [X] T033 [US2] Exibir em `apps/frontend/src/app/submission/submission-page.ts`, `submission-page.html` e `submission-page.css` as mensagens por campo com `aria-invalid` e `aria-describedby`, e a falha de envio em `role="alert"`; remover o erro da API quando o campo for alterado (depende de T032)
 
 **Checkpoint**: US1 e US2 funcionam de ponta a ponta
 
@@ -114,13 +114,13 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 ### Tests for User Story 3
 
-- [ ] T034 [P] [US3] Ampliar `apps/frontend/src/app/submission/submission-page.spec.ts`: `role="status"` presente antes do envio, `aria-busy` durante o envio e foco no título da confirmação, no alerta de falha e no campo Nome ao recomeçar
-- [ ] T035 [P] [US3] Criar `apps/frontend-e2e/src/submission-accessibility.spec.ts`: jornada com correção de erro só com teclado, axe com regras WCAG A e AA até 2.2 nos estados inicial, com erro, enviando, sucesso e falha, e ausência de rolagem horizontal em 320 px
+- [X] T034 [P] [US3] Ampliar `apps/frontend/src/app/submission/submission-page.spec.ts`: `role="status"` presente antes do envio, `aria-busy` durante o envio e foco no título da confirmação, no alerta de falha e no campo Nome ao recomeçar
+- [X] T035 [P] [US3] Criar `apps/frontend-e2e/src/submission-accessibility.spec.ts`: jornada com correção de erro só com teclado, axe com regras WCAG A e AA até 2.2 nos estados inicial, com erro, enviando, sucesso e falha, e ausência de rolagem horizontal em 320 px
 
 ### Implementation for User Story 3
 
-- [ ] T036 [US3] Implementar em `apps/frontend/src/app/submission/submission-page.ts` e `submission-page.html` a região de status permanente, `aria-busy` e a movimentação de foco definidas em [contracts/submission-page.md](contracts/submission-page.md)
-- [ ] T037 [US3] Corrigir em `apps/frontend/src/app/submission/submission-page.html`, `submission-page.css` e `apps/frontend/src/styles.css` os problemas apontados por T035
+- [X] T036 [US3] Implementar em `apps/frontend/src/app/submission/submission-page.ts` e `submission-page.html` a região de status permanente, `aria-busy` e a movimentação de foco definidas em [contracts/submission-page.md](contracts/submission-page.md)
+- [X] T037 [US3] Corrigir em `apps/frontend/src/app/submission/submission-page.html`, `submission-page.css` e `apps/frontend/src/styles.css` os problemas apontados por T035
 - [ ] T038 [US3] Concluir manualmente a jornada com leitor de tela (NVDA ou equivalente) e registrar ferramenta, navegador e resultado em `specs/001-add-cfp-feature/quickstart.md`; exige uma pessoa
 
 **Checkpoint**: as três histórias estão completas
@@ -129,10 +129,10 @@ description: "Lista de tarefas da submissão de palestras (Call for Papers)"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T039 [P] Atualizar `shared-types/README.md` com a finalidade da biblioteca e os contratos exportados
-- [ ] T040 Executar `npx nx run-many -t lint`, `-t test` e `-t build` em comandos separados e confirmar os orçamentos de `apps/frontend/project.json`
-- [ ] T041 Executar `api-e2e` e `frontend-e2e`, um de cada vez, com `CFP_DATABASE_PATH` próprio, conforme `specs/001-add-cfp-feature/quickstart.md`; Firefox e WebKit exigem `npx playwright install`
-- [ ] T042 Executar a validação manual de `specs/001-add-cfp-feature/quickstart.md`, incluindo reinício da API, e medir 100 envios válidos, com 95% confirmados em até 2 s (SC-005)
+- [X] T039 [P] Atualizar `shared-types/README.md` com a finalidade da biblioteca e os contratos exportados
+- [X] T040 Executar `npx nx run-many -t lint`, `-t test` e `-t build` em comandos separados e confirmar os orçamentos de `apps/frontend/project.json`
+- [X] T041 Executar `api-e2e` e `frontend-e2e`, um de cada vez, com `CFP_DATABASE_PATH` próprio, conforme `specs/001-add-cfp-feature/quickstart.md`; Firefox e WebKit exigem `npx playwright install`
+- [X] T042 Executar a validação manual de `specs/001-add-cfp-feature/quickstart.md`, incluindo reinício da API, e medir 100 envios válidos, com 95% confirmados em até 2 s (SC-005)
 
 ---
 
@@ -209,3 +209,15 @@ O MVP já valida os dados na API e usa rótulos e semântica acessíveis. Antes 
 
 - SC-001 e SC-002 dependem de teste com pessoas e não são comprovados por estas tarefas.
 - Encerrar os servidores de desenvolvimento antes dos e2e, para não reutilizar uma API ligada ao banco de desenvolvimento.
+
+---
+
+## Phase 7: Convergence
+
+- [X] T043 CRITICAL: criar `apps/frontend-e2e/src/submission.spec.ts` com a jornada principal: abrir `/`, preencher, enviar, ver o identificador e iniciar outra submissão; conclui T017, per Constitution IV, US1/AC2 e US1/AC4 (missing)
+- [X] T044 Ampliar `apps/frontend-e2e/src/submission.spec.ts` com a correção de um campo e com falha de rede seguida de nova tentativa bem-sucedida, com os dados mantidos; conclui T029 e depende de T043, per US2/AC2 e US2/AC4 (missing)
+- [X] T045 Criar `apps/frontend-e2e/src/submission-accessibility.spec.ts` com a jornada só com teclado, axe com regras WCAG A e AA até 2.2 nos estados inicial, com erro, enviando, sucesso e falha, e ausência de rolagem horizontal em 320 px; corrigir na página os problemas encontrados; conclui T035 e T037, per FR-013 e SC-006 (missing)
+- [X] T046 Executar `api-e2e` e `frontend-e2e`, um de cada vez, com `CFP_DATABASE_PATH` próprio e sem servidores de desenvolvimento abertos, e corrigir as falhas; conclui T041 e depende de T043 a T045, per plan: Test Strategy (partial)
+- [ ] T047 Concluir a jornada com leitor de tela (NVDA ou equivalente) e registrar ferramenta, navegador e resultado em `specs/001-add-cfp-feature/quickstart.md`; exige uma pessoa; conclui T038 e depende de T045, per US3/AC2, US3/AC3, US3/AC4 e SC-006 (missing)
+- [X] T048 Executar a validação manual de `specs/001-add-cfp-feature/quickstart.md`, incluindo reinício da API, e medir 100 envios válidos, com 95% confirmados em até 2 s; conclui T042, per SC-005 (missing)
+- [X] T049 Substituir o texto gerado de `shared-types/README.md` pela finalidade da biblioteca e pelos contratos exportados; conclui T039, per plan: shared-types (partial)

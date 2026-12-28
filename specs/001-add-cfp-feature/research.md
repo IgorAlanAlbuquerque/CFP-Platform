@@ -59,11 +59,12 @@
 - **Decision**: limite de 15 s por envio; ao expirar, vale o mesmo tratamento de falha de conexão.
 - **Limite aceito**: se a resposta se perder depois do registro, uma nova tentativa cria outra proposta. Cada confirmação ainda corresponde a exatamente uma proposta (SC-004). Uma chave de idempotência resolveria, mas não está na spec.
 
-## 10. Falha preexistente em `frontend:test`
+## 10. Falha de `frontend:test` conforme a letra do drive (Windows)
 
-- **Observado antes de qualquer mudança**: `nx run-many -t lint test build` falhou em `frontend:test` nas duas execuções, com `Vitest failed to find the runner`. O teste passou isolado, em `run-many -t test`, em `run-many -t test build -p frontend` e com `--parallel=1`.
-- **Decision**: executar `lint`, `test` e `build` em comandos separados. Nenhum teste deixa de rodar.
-- **Limite**: a falha está associada à execução paralela dos três, mas a causa raiz não foi identificada.
+- **Observado**: `frontend:test` falha com `Vitest failed to find the runner` quando o diretório atual usa a letra do drive em minúscula (`d:\`) e passa com ela em maiúscula (`D:\`). Em 2026-12-27, sem cache e sem outros alvos em paralelo, falhou nas 2 execuções em `d:\` e passou nas 2 em `D:\`.
+- **Correção**: a versão anterior deste item associava a falha à execução paralela de `lint`, `test` e `build`. Ela também ocorre com `test` executado sozinho.
+- **Causa provável**: o mesmo módulo do Vitest carregado por dois caminhos que diferem só na letra do drive. O mecanismo interno não foi verificado.
+- **Decision**: executar os testes a partir de um caminho com a letra do drive em maiúscula. Nenhum teste deixa de rodar.
 
 ## 11. Ambiente dos testes e2e
 

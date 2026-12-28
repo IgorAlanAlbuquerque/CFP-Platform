@@ -16,7 +16,7 @@ npx nx run-many -t test
 npx nx run-many -t build
 ```
 
-Rode os três em sequência: juntos em paralelo, `frontend:test` falha (ver [research.md](research.md), item 10).
+No Windows, abra a pasta com a letra do drive em maiúscula (`D:\`, não `d:\`): com ela em minúscula, `frontend:test` falha (ver [research.md](research.md), item 10).
 
 Os e2e gravam propostas. Use um banco separado e deixe livres as portas 3000 e 4200, sem servidores de desenvolvimento abertos:
 

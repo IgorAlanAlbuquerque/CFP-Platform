@@ -1,0 +1,125 @@
+<div class="page">
+  <h1 tabindex="-1">Submeter palestra</h1>
+
+  <p class="status" role="status">
+    @if (submitting()) {
+      Enviando proposta…
+    }
+  </p>
+
+  @let state = submission();
+  @if (state.status === 'success') {
+    <section class="card" aria-labelledby="success-title">
+      <h2 #successTitle id="success-title" class="success" tabindex="-1">
+        Proposta recebida
+      </h2>
+      <p>
+        Guarde o identificador da sua proposta:
+        <strong class="receipt">{{ state.id }}</strong>
+      </p>
+      <button type="button" (click)="startAnother()">
+        Submeter outra palestra
+      </button>
+    </section>
+  } @else {
+    <form
+      class="card"
+      novalidate
+      [attr.aria-busy]="submitting()"
+      (submit)="submit($event)"
+    >
+      @if (state.status === 'error') {
+        <p #failureAlert class="alert" role="alert" tabindex="-1">
+          {{ state.message }}
+        </p>
+      }
+
+      <div class="field">
+        <label for="name">Nome</label>
+        <input
+          #nameInput
+          id="name"
+          type="text"
+          autocomplete="name"
+          aria-required="true"
+          [formField]="proposalForm.name"
+          [attr.aria-invalid]="errors.name() ? 'true' : null"
+          [attr.aria-describedby]="errors.name() ? 'name-error' : null"
+          (input)="clearApiError('name')"
+        />
+        @if (errors.name(); as message) {
+          <p id="name-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          aria-required="true"
+          [formField]="proposalForm.email"
+          [attr.aria-invalid]="errors.email() ? 'true' : null"
+          [attr.aria-describedby]="errors.email() ? 'email-error' : null"
+          (input)="clearApiError('email')"
+        />
+        @if (errors.email(); as message) {
+          <p id="email-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="talk-title">Título da palestra</label>
+        <input
+          id="talk-title"
+          type="text"
+          aria-required="true"
+          [formField]="proposalForm.talkTitle"
+          [attr.aria-invalid]="errors.talkTitle() ? 'true' : null"
+          [attr.aria-describedby]="
+            errors.talkTitle() ? 'talk-title-error' : null
+          "
+          (input)="clearApiError('talkTitle')"
+        />
+        @if (errors.talkTitle(); as message) {
+          <p id="talk-title-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <div class="option">
+          <input
+            id="is-gde"
+            type="checkbox"
+            [formField]="proposalForm.isGDE"
+            [attr.aria-invalid]="errors.isGDE() ? 'true' : null"
+            [attr.aria-describedby]="errors.isGDE() ? 'is-gde-error' : null"
+            (input)="clearApiError('isGDE')"
+          />
+          <label for="is-gde">Sou Google Developer Expert (GDE)</label>
+        </div>
+        @if (errors.isGDE(); as message) {
+          <p id="is-gde-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <p id="submit-help" class="help">
+        Nome, e-mail e título da palestra são obrigatórios. O envio é liberado
+        quando estiverem preenchidos corretamente.
+      </p>
+      <button
+        type="submit"
+        aria-describedby="submit-help"
+        [disabled]="blocked()"
+      >
+        Enviar proposta
+      </button>
+    </form>
+  }
+
+  <nav aria-label="Páginas">
+    <!-- WebKit skips links on Tab unless they have an explicit tabindex. -->
+    <a class="button" routerLink="/dashboard" tabindex="0">Ver palestras submetidas</a>
+  </nav>
+</div>
