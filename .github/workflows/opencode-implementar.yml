@@ -5,14 +5,21 @@ on:
 
 jobs:
   implementar:
+    # Só a pessoa dona do repositório aciona, e só em issues criadas por ela:
+    # o texto da issue vira instrução para um agente com permissões automáticas.
     if: >-
+      !github.event.issue.pull_request &&
       github.event.comment.user.login == github.repository_owner &&
+      github.event.issue.user.login == github.repository_owner &&
       startsWith(github.event.comment.body, '/oc')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       id-token: write
-      contents: read
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: opencode/issue-${{ github.event.issue.number }}-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -22,6 +29,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+
+      # Versão fixa: a action oficial quebrou ao instalar a V2 automaticamente.
+      - name: Install OpenCode
+        run: npm install -g @opencode/cli@2.6.7
 
       - name: Sign in to OpenCode
         env:
@@ -37,7 +48,38 @@ jobs:
           echo "::add-mask::$token"
           echo "OPENCODE_API_KEY=$token" >> "$GITHUB_ENV"
 
-      - uses: anomalyco/opencode/github@latest
-        with:
-          model: opencode/deepseek-v4.1-flash-free
-          agent: build
+      - name: Run OpenCode
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          git switch -c "$BRANCH"
+          prompt=$(printf '%s\n\n' \
+            "Implemente a issue abaixo neste repositório." \
+            "Não faça commit, não troque de branch, não abra pull request e não altere .github: o workflow cuida disso." \
+            "Pedido: ${COMMENT#/oc}" \
+            "Título: $ISSUE_TITLE" \
+            "$ISSUE_BODY")
+          opencode run --standalone --auto --agent build \
+            --model opencode/deepseek-v4.1-flash-free "$prompt"
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          git add -A -- . ':!.github'
+          if git diff --cached --quiet; then
+            echo "::error::O agente terminou sem alterar arquivos."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: $ISSUE_TITLE"
+          gh auth setup-git
+          git push origin "$BRANCH"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" \
+            --title "$ISSUE_TITLE" \
+            --body "Implementado pelo agente do OpenCode. Closes #$ISSUE_NUMBER"
