@@ -134,20 +134,6 @@ describe('CfpDashboardComponent', () => {
     });
   });
 
-  describe('navigating to the form', () => {
-    it.each<[string, () => void]>([
-      ['loading', () => void request()],
-      ['listing submissions', () => load([ANA])],
-      ['the list is empty', () => load([])],
-      ['showing an error', () => fail()],
-    ])('should offer the link while %s', (_situation, reach) => {
-      reach();
-      const link = host.querySelector('nav a');
-      expect(link?.textContent?.trim()).toBe('Submeter palestra');
-      expect(link?.getAttribute('href')).toBe('/');
-    });
-  });
-
   describe('waiting and recovering from failures', () => {
     const alert = () => host.querySelector('[role="alert"]');
 

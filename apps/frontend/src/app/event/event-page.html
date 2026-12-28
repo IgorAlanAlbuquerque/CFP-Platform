@@ -1,0 +1,121 @@
+<div class="page">
+  <h1 tabindex="-1">Cadastro de Evento</h1>
+
+  <p class="status" role="status">
+    @if (saving()) {
+      Salvando evento…
+    }
+  </p>
+
+  @let state = registration();
+  @if (state.status === 'success') {
+    <section class="card" aria-labelledby="success-title">
+      <h2 #successTitle id="success-title" class="success" tabindex="-1">
+        Evento cadastrado
+      </h2>
+      <p>
+        O local <strong>{{ state.event.nome }}</strong> foi cadastrado com
+        sucesso.
+      </p>
+      <button type="button" (click)="startAnother()">
+        Cadastrar outro evento
+      </button>
+    </section>
+  } @else {
+    <form
+      class="card"
+      novalidate
+      [formGroup]="eventForm"
+      [attr.aria-busy]="saving()"
+      (submit)="submit($event)"
+    >
+      @if (state.status === 'error') {
+        <p #failureAlert class="alert" role="alert" tabindex="-1">
+          {{ state.message }}
+        </p>
+      }
+
+      <div class="field">
+        <label for="nome">Nome</label>
+        <input
+          #nomeInput
+          id="nome"
+          type="text"
+          autocomplete="organization"
+          aria-required="true"
+          formControlName="nome"
+          [attr.aria-invalid]="errors.nome() ? 'true' : null"
+          [attr.aria-describedby]="errors.nome() ? 'nome-error' : null"
+          (input)="clearApiError('nome')"
+        />
+        @if (errors.nome(); as message) {
+          <p id="nome-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="endereco">Endereço</label>
+        <input
+          id="endereco"
+          type="text"
+          autocomplete="street-address"
+          aria-required="true"
+          formControlName="endereco"
+          [attr.aria-invalid]="errors.endereco() ? 'true' : null"
+          [attr.aria-describedby]="
+            errors.endereco() ? 'endereco-error' : null
+          "
+          (input)="clearApiError('endereco')"
+        />
+        @if (errors.endereco(); as message) {
+          <p id="endereco-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="capacidade">Capacidade</label>
+        <input
+          id="capacidade"
+          type="number"
+          min="1"
+          step="1"
+          inputmode="numeric"
+          aria-required="true"
+          formControlName="capacidade"
+          [attr.aria-invalid]="errors.capacidade() ? 'true' : null"
+          [attr.aria-describedby]="
+            errors.capacidade() ? 'capacidade-error' : null
+          "
+          (input)="clearApiError('capacidade')"
+        />
+        @if (errors.capacidade(); as message) {
+          <p id="capacidade-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="data">Data</label>
+        <input
+          id="data"
+          type="date"
+          aria-required="true"
+          formControlName="data"
+          [attr.aria-invalid]="errors.data() ? 'true' : null"
+          [attr.aria-describedby]="errors.data() ? 'data-error' : null"
+          (input)="clearApiError('data')"
+        />
+        @if (errors.data(); as message) {
+          <p id="data-error" class="error">{{ message }}</p>
+        }
+      </div>
+
+      <p id="event-submit-help" class="help">
+        Nome, endereço, capacidade e data são obrigatórios. O cadastro é
+        liberado quando todos os campos estiverem preenchidos corretamente.
+      </p>
+      <button type="submit" aria-describedby="event-submit-help" [disabled]="blocked()">
+        Cadastrar evento
+      </button>
+    </form>
+  }
+</div>

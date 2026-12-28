@@ -35,6 +35,35 @@ describe('App', () => {
     expect(host.querySelector('main router-outlet')).not.toBeNull();
   });
 
+  it('should show a menu with exactly the three expected options', () => {
+    const links = Array.from(
+      host.querySelectorAll<HTMLAnchorElement>('nav a'),
+      (link) => [link.textContent?.trim(), link.getAttribute('href')],
+    );
+
+    expect(links).toEqual([
+      ['Cadastro de Evento', '/event/new'],
+      ['Cadastro de Palestra', '/talks/new'],
+      ['Dashboard', '/dashboard'],
+    ]);
+  });
+
+  it('should redirect / to the talk registration page', async () => {
+    await open('/');
+
+    expect(TestBed.inject(Router).url).toBe('/talks/new');
+    expect(host.querySelector('main app-submission-page')).not.toBeNull();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('should open the event page by its address', async () => {
+    await open('/event/new');
+
+    expect(TestBed.inject(Router).url).toBe('/event/new');
+    expect(host.querySelector('main app-event-page')).not.toBeNull();
+    expect(document.title).toBe('Cadastro de Evento');
+  });
+
   it('should open the dashboard by its address, without moving the focus', async () => {
     await open('/dashboard');
 
@@ -43,22 +72,20 @@ describe('App', () => {
     expect(document.activeElement).toBe(document.body);
   });
 
-  it('should not move the focus when the form is the first page', async () => {
-    await open('/');
-
-    expect(document.title).toBe('Submeter palestra');
-    expect(document.activeElement).toBe(document.body);
-  });
-
   it('should focus the title of each page reached by navigation', async () => {
-    await open('/');
+    await open('/talks/new');
 
     await open('/dashboard');
     expect(title()?.textContent).toBe('Palestras submetidas');
     expect(document.activeElement).toBe(title());
     expect(document.title).toBe('Palestras submetidas');
 
-    await open('/');
+    await open('/event/new');
+    expect(title()?.textContent).toBe('Cadastro de Evento');
+    expect(document.activeElement).toBe(title());
+    expect(document.title).toBe('Cadastro de Evento');
+
+    await open('/talks/new');
     expect(title()?.textContent).toBe('Submeter palestra');
     expect(document.activeElement).toBe(title());
     expect(document.title).toBe('Submeter palestra');

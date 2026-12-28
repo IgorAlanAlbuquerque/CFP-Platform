@@ -332,23 +332,4 @@ describe('SubmissionPage', () => {
     });
   });
 
-  describe('navigating to the dashboard', () => {
-    function expectDashboardLink(): void {
-      const link = query<HTMLAnchorElement>('nav a');
-      expect(link.textContent?.trim()).toBe('Ver palestras submetidas');
-      expect(link.getAttribute('href')).toBe('/dashboard');
-      expect(link.closest('form')).toBeNull();
-    }
-
-    it('should offer the link while the form is invalid', () => {
-      expect(button('Enviar proposta').disabled).toBe(true);
-      expectDashboardLink();
-    });
-
-    it('should offer the link next to the confirmation', () => {
-      fillValid();
-      succeed();
-      expectDashboardLink();
-    });
-  });
 });
