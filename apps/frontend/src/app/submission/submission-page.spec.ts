@@ -4,6 +4,7 @@ import {
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { SUBMISSION_RULES, type SubmissionFieldError } from 'shared-types';
 import { SubmissionPage } from './submission-page';
 
@@ -22,7 +23,11 @@ describe('SubmissionPage', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [SubmissionPage],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SubmissionPage);
@@ -324,6 +329,26 @@ describe('SubmissionPage', () => {
       button('Submeter outra palestra').click();
       TestBed.tick();
       expect(document.activeElement).toBe(field('Nome'));
+    });
+  });
+
+  describe('navigating to the dashboard', () => {
+    function expectDashboardLink(): void {
+      const link = query<HTMLAnchorElement>('nav a');
+      expect(link.textContent?.trim()).toBe('Ver palestras submetidas');
+      expect(link.getAttribute('href')).toBe('/dashboard');
+      expect(link.closest('form')).toBeNull();
+    }
+
+    it('should offer the link while the form is invalid', () => {
+      expect(button('Enviar proposta').disabled).toBe(true);
+      expectDashboardLink();
+    });
+
+    it('should offer the link next to the confirmation', () => {
+      fillValid();
+      succeed();
+      expectDashboardLink();
     });
   });
 });

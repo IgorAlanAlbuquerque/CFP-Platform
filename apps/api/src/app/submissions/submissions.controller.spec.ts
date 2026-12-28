@@ -22,7 +22,7 @@ const without = (field: keyof typeof valid) => {
   return body;
 };
 
-describe('POST /api/submissions', () => {
+describe('/api/submissions', () => {
   const originalPath = process.env.CFP_DATABASE_PATH;
   let folder: string;
   let databasePath: string;
@@ -233,5 +233,68 @@ describe('POST /api/submissions', () => {
       expect(logged).not.toContain(value);
     }
     expect(rows()).toEqual([]);
+  });
+
+  describe('GET', () => {
+    const get = () => http.get('/submissions');
+
+    it('returns an empty list when there are no submissions', async () => {
+      const response = await get();
+
+      expect(response.status).toBe(200);
+      expect(response.data).toEqual([]);
+    });
+
+    it('returns the newest first, without emails and changing nothing', async () => {
+      const first = await post(valid);
+      const second = await post({
+        ...valid,
+        name: 'João Lima',
+        email: 'joao@example.com',
+        isGDE: true,
+      });
+      const before = rows();
+
+      const response = await get();
+
+      expect(response.status).toBe(200);
+      expect(response.data).toEqual([
+        {
+          id: second.data.id,
+          name: 'João Lima',
+          talkTitle: 'Signals na prática',
+          isGDE: true,
+        },
+        {
+          id: first.data.id,
+          name: 'Ana Souza',
+          talkTitle: 'Signals na prática',
+          isGDE: false,
+        },
+      ]);
+      expect(JSON.stringify(response.data)).not.toContain('@');
+      expect(rows()).toEqual(before);
+    });
+
+    it('returns a generic 500 and logs no personal data when reading fails', async () => {
+      await post(valid);
+      withDatabase((database) =>
+        database.exec('ALTER TABLE submissions RENAME TO unavailable')
+      );
+      logs.length = 0;
+
+      const response = await get();
+
+      expect(response.status).toBe(500);
+      expect(response.data).toEqual({
+        statusCode: 500,
+        message: 'Internal server error',
+      });
+      const logged = inspect(logs, { depth: null });
+      expect(logged).toContain('Falha ao consultar as submissões');
+      for (const value of [valid.name, valid.email, valid.talkTitle]) {
+        expect(logged).not.toContain(value);
+      }
+    });
   });
 });

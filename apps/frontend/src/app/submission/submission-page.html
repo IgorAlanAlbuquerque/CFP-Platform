@@ -1,5 +1,5 @@
 <div class="page">
-  <h1>Submeter palestra</h1>
+  <h1 tabindex="-1">Submeter palestra</h1>
 
   <p class="status" role="status">
     @if (submitting()) {
@@ -117,4 +117,9 @@
       </button>
     </form>
   }
+
+  <nav aria-label="Páginas">
+    <!-- WebKit skips links on Tab unless they have an explicit tabindex. -->
+    <a class="button" routerLink="/dashboard" tabindex="0">Ver palestras submetidas</a>
+  </nav>
 </div>

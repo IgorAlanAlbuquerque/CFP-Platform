@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { form, FormField, validate } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
 import {
   SUBMISSION_RULES,
   trimSubmissionText,
@@ -42,10 +43,10 @@ const UNAVAILABLE_MESSAGE =
   'Não foi possível confirmar o envio. Seus dados foram mantidos. Verifique sua conexão e tente novamente.';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, RouterLink],
   selector: 'app-submission-page',
   templateUrl: './submission-page.html',
-  styleUrl: './submission-page.css',
+  styleUrls: ['../shared/page.css', './submission-page.css'],
 })
 export class SubmissionPage {
   private readonly service = inject(SubmissionService);

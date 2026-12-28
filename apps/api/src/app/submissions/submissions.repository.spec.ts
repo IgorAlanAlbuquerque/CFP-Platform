@@ -106,4 +106,45 @@ describe('SubmissionsRepository', () => {
       expect.objectContaining({ name, talk_title: talkTitle }),
     ]);
   });
+
+  describe('findAll', () => {
+    it('returns an empty list when there are no submissions', () => {
+      expect(repository.findAll()).toEqual([]);
+    });
+
+    it('lists the newest first, also after closing and reopening', () => {
+      const titles = ['Primeira', 'Segunda', 'Terceira'];
+      const ids = titles.map((talkTitle) =>
+        repository.create({ ...submission, talkTitle })
+      );
+      const listed = () =>
+        repository.findAll().map(({ id, talkTitle }) => [id, talkTitle]);
+      const expected = [
+        [ids[2], 'Terceira'],
+        [ids[1], 'Segunda'],
+        [ids[0], 'Primeira'],
+      ];
+
+      expect(listed()).toEqual(expected);
+
+      repository.onModuleDestroy();
+      repository = new SubmissionsRepository();
+      expect(listed()).toEqual(expected);
+    });
+
+    it.each([true, false])('returns only public data, with isGDE %s', (isGDE) => {
+      const id = repository.create({ ...submission, isGDE });
+
+      expect(repository.findAll()).toStrictEqual([
+        { id, name: 'Ana Souza', talkTitle: 'Signals na prática', isGDE },
+      ]);
+    });
+
+    it('keeps submissions with identical data apart', () => {
+      const first = repository.create(submission);
+      const second = repository.create(submission);
+
+      expect(repository.findAll().map(({ id }) => id)).toEqual([second, first]);
+    });
+  });
 });

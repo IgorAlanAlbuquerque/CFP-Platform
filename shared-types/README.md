@@ -19,6 +19,7 @@ import { SUBMISSION_RULES, type NewSpeakerDTO } from 'shared-types';
 | `SpeakerDTO` | Proposta completa: `id`, `name`, `email`, `talkTitle` e `isGDE` |
 | `NewSpeakerDTO` | Corpo enviado em `POST /api/submissions`: `SpeakerDTO` sem o `id`, que é atribuído pela API |
 | `SubmissionReceiptDTO` | Resposta de uma proposta aceita: somente o `id`, sem dados pessoais |
+| `SubmissionSummaryDTO` | Item da lista pública de `GET /api/submissions`: `id`, `name`, `talkTitle` e `isGDE`, sem o e-mail |
 | `SubmissionErrorDTO` | Resposta de uma proposta recusada (400) |
 | `SubmissionFieldError` | Mensagens de um campo dentro de `SubmissionErrorDTO` |
 

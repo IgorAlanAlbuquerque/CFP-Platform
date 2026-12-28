@@ -1,0 +1,41 @@
+<div class="page">
+  <h1 #title id="dashboard-title" tabindex="-1">Palestras submetidas</h1>
+
+  <p class="status" role="status">{{ statusMessage() }}</p>
+
+  @if (situation() === 'error') {
+    <section class="card">
+      <p class="alert" role="alert">
+        Não foi possível carregar as palestras. Verifique sua conexão e tente
+        novamente.
+      </p>
+      <button type="button" (click)="retry()">Tentar novamente</button>
+    </section>
+  }
+
+  @if (submissions().length > 0) {
+    <!-- Safari may drop the list semantics when the markers are removed. -->
+    <ul class="submissions" role="list" aria-labelledby="dashboard-title">
+      @for (submission of submissions(); track submission.id) {
+        <li class="card">
+          <h2>{{ submission.talkTitle }}</h2>
+          <dl>
+            <div>
+              <dt>Palestrante</dt>
+              <dd>{{ submission.name }}</dd>
+            </div>
+            <div>
+              <dt>GDE</dt>
+              <dd>{{ submission.isGDE ? 'Sim' : 'Não' }}</dd>
+            </div>
+          </dl>
+        </li>
+      }
+    </ul>
+  }
+
+  <nav aria-label="Páginas">
+    <!-- WebKit skips links on Tab unless they have an explicit tabindex. -->
+    <a class="button" routerLink="/" tabindex="0">Submeter palestra</a>
+  </nav>
+</div>

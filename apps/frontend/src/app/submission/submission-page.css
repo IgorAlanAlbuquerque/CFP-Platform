@@ -1,41 +1,3 @@
-.page {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: var(--space-4) var(--space-3) var(--space-5);
-}
-
-h1,
-h2 {
-  margin: 0;
-  line-height: var(--line-height-title);
-}
-
-h1 {
-  font-size: var(--font-size-title);
-}
-
-h2 {
-  font-size: var(--font-size-body);
-}
-
-p {
-  margin: 0;
-}
-
-.status {
-  min-height: calc(var(--font-size-body) * var(--line-height-body));
-  margin: var(--space-2) 0;
-}
-
-.card {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
 .field {
   display: grid;
   gap: var(--space-1);
@@ -76,25 +38,10 @@ input[type='checkbox'] {
   accent-color: var(--color-primary);
 }
 
-.error,
-.alert {
+.error {
+  font-size: var(--font-size-small);
   color: var(--color-error);
   overflow-wrap: anywhere;
-}
-
-.error,
-.help {
-  font-size: var(--font-size-small);
-}
-
-.help {
-  color: var(--color-text-muted);
-}
-
-.alert {
-  padding: var(--space-2);
-  border: 1px solid var(--color-error);
-  border-radius: var(--radius);
 }
 
 .success {
@@ -104,26 +51,4 @@ input[type='checkbox'] {
 .receipt {
   display: block;
   overflow-wrap: anywhere;
-}
-
-button {
-  padding: var(--space-2) var(--space-3);
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-on-primary);
-  background: var(--color-primary);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-button:hover {
-  background: var(--color-primary-hover);
-}
-
-button:disabled {
-  color: var(--color-text-muted);
-  background: var(--color-background);
-  border-color: var(--color-border);
-  cursor: not-allowed;
 }
