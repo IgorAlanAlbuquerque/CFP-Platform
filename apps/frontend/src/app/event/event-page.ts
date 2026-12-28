@@ -142,6 +142,8 @@ export class EventPage {
 
     this.apiErrors.set([]);
     this.registration.set({ status: 'saving' });
+    // The values sent must stay the ones on screen until the answer arrives.
+    this.eventForm.disable();
     this.service
       .create(this.toEvent())
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -172,6 +174,7 @@ export class EventPage {
   }
 
   private showResult(result: EventResult): void {
+    this.eventForm.enable();
     switch (result.kind) {
       case 'accepted':
         this.registration.set({ status: 'success', event: result.event });

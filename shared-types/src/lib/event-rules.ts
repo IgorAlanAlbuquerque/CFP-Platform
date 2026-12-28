@@ -45,8 +45,11 @@ export function isValidEventDate(value: string): boolean {
     return false;
   }
   const [year, month, day] = value.split('-').map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
+  // Unlike `Date.UTC`, `setUTCFullYear` does not turn years 0-99 into 1900-1999.
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
   return (
+    year > 0 &&
     date.getUTCFullYear() === year &&
     date.getUTCMonth() === month - 1 &&
     date.getUTCDate() === day

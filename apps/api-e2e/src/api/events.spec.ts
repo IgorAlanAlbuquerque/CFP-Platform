@@ -1,5 +1,10 @@
 import axios from 'axios';
-import type { EventDTO, EventErrorDTO } from 'shared-types';
+import { randomUUID } from 'node:crypto';
+import {
+  IDEMPOTENCY_KEY_HEADER,
+  type EventDTO,
+  type EventErrorDTO,
+} from 'shared-types';
 
 const valid: EventDTO = {
   nome: 'Centro de Convenções',
@@ -8,8 +13,20 @@ const valid: EventDTO = {
   data: '2026-12-31',
 };
 
-const post = (body: unknown) =>
-  axios.post('/api/events', body, { validateStatus: () => true });
+const post = (body: unknown, headers = {}) =>
+  axios.post('/api/events', body, { headers, validateStatus: () => true });
+
+/** The API is shared by the tests, so each one looks only for its own event. */
+const uniqueEvent = (): EventDTO => ({
+  ...valid,
+  nome: `Evento ${randomUUID()}`,
+});
+
+async function listed({ nome }: EventDTO): Promise<EventDTO[]> {
+  const response = await axios.get<EventDTO[]>('/api/events');
+  expect(response.status).toBe(200);
+  return response.data.filter((event) => event.nome === nome);
+}
 
 describe('POST /api/events', () => {
   it('accepts a valid event and returns it', async () => {
@@ -48,17 +65,27 @@ describe('POST /api/events', () => {
       { field: 'id', messages: [expect.any(String)] },
     ]);
   });
+
+  it('registers a retry with the same key only once', async () => {
+    const event = uniqueEvent();
+    const headers = { [IDEMPOTENCY_KEY_HEADER]: randomUUID() };
+
+    expect((await post(event, headers)).status).toBe(201);
+    expect((await post(event, headers)).status).toBe(201);
+    expect(await listed(event)).toEqual([event]);
+
+    const reused = await post({ ...event, capacidade: 10 }, headers);
+    expect(reused.status).toBe(409);
+  });
 });
 
 describe('GET /api/events', () => {
   it('lists the events kept in memory', async () => {
-    await post(valid);
+    const event = uniqueEvent();
+    expect(await listed(event)).toEqual([]);
 
-    const response = await axios.get('/api/events', {
-      validateStatus: () => true,
-    });
+    await post(event);
 
-    expect(response.status).toBe(200);
-    expect(response.data).toContainEqual(valid);
+    expect(await listed(event)).toEqual([event]);
   });
 });

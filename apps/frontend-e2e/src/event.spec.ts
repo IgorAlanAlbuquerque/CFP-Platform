@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
 
 const nameField = (page: Page) => page.getByLabel('Nome');
 const addressField = (page: Page) => page.getByLabel('Endereço');
@@ -81,6 +82,40 @@ test('keeps the data after a network failure and allows a new attempt', async ({
   await page.unroute('**/api/events');
   await saveButton(page).click();
   await expect(confirmation(page)).toBeVisible();
+});
+
+test('registers the event once when the first response is lost', async ({
+  page,
+}) => {
+  const nome = `Evento ${randomUUID()}`;
+  await fillValid(page);
+  await nameField(page).fill(nome);
+  await page.route('**/api/events', async (route) => {
+    await route.fetch();
+    await route.abort();
+  });
+  await saveButton(page).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+
+  await page.unroute('**/api/events');
+  await saveButton(page).click();
+  await expect(confirmation(page)).toBeVisible();
+
+  const response = await page.request.get('/api/events');
+  const events: { nome: string }[] = await response.json();
+  expect(events.filter((event) => event.nome === nome)).toHaveLength(1);
+});
+
+test('locks the fields while the event is being saved', async ({ page }) => {
+  // Never answered: the page stays in this state until the test ends.
+  await page.route('**/api/events', () => undefined);
+  await fillValid(page);
+  await saveButton(page).click();
+
+  await expect(nameField(page)).toBeDisabled();
+  await expect(addressField(page)).toBeDisabled();
+  await expect(capacityField(page)).toBeDisabled();
+  await expect(dateField(page)).toBeDisabled();
 });
 
 test('redirects the root address to the talk registration page', async ({

@@ -1,7 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, map, Observable, of, timeout } from 'rxjs';
+import { catchError, map, Observable, of, tap, timeout } from 'rxjs';
 import {
+  IDEMPOTENCY_KEY_HEADER,
   trimEventText,
   type EventDTO,
   type EventFieldError,
@@ -18,6 +19,9 @@ export type EventResult =
 export class EventService {
   private readonly http = inject(HttpClient);
 
+  /** The last attempt without a confirmation, which may have been registered. */
+  private unconfirmed: { event: string; key: string } | null = null;
+
   /** Never errors: every failure is one of the results. */
   create(event: EventDTO): Observable<EventResult> {
     const body: EventDTO = {
@@ -27,12 +31,31 @@ export class EventService {
       data: trimEventText(event.data),
     };
 
-    return this.http.post<EventDTO>('/api/events', body).pipe(
+    const headers = { [IDEMPOTENCY_KEY_HEADER]: this.keyFor(body) };
+
+    return this.http.post<EventDTO>('/api/events', body, { headers }).pipe(
       timeout(TIMEOUT_MS),
+      tap(() => (this.unconfirmed = null)),
       map((saved): EventResult => ({ kind: 'accepted', event: saved })),
       catchError((error: unknown) => of(toFailure(error))),
     );
   }
+
+  /** Repeats the key when the same event is sent again after a failure. */
+  private keyFor(body: EventDTO): string {
+    const event = JSON.stringify(body);
+    if (this.unconfirmed?.event !== event) {
+      this.unconfirmed = { event, key: createKey() };
+    }
+    return this.unconfirmed.key;
+  }
+}
+
+/** `crypto.randomUUID` is not available on pages served without HTTPS. */
+function createKey(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
 }
 
 function toFailure(error: unknown): EventResult {

@@ -1,5 +1,5 @@
 import type { EventDTO } from 'shared-types';
-import { EventsService } from './events.service';
+import { EventsService, MAX_EVENTS } from './events.service';
 
 const EVENT: EventDTO = {
   nome: 'Centro de Convenções',
@@ -35,5 +35,17 @@ describe('EventsService', () => {
     listed[0].capacidade = 1;
 
     expect(service.findAll()).toEqual([EVENT]);
+  });
+
+  it('refuses new events at the limit, but still answers retries', () => {
+    const service = new EventsService();
+    service.create(EVENT, 'first-attempt-key');
+    for (let count = 1; count < MAX_EVENTS; count++) {
+      service.create(EVENT);
+    }
+
+    expect(() => service.create(EVENT)).toThrow('limite de eventos');
+    expect(service.create(EVENT, 'first-attempt-key')).toEqual(EVENT);
+    expect(service.findAll()).toHaveLength(MAX_EVENTS);
   });
 });

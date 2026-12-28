@@ -4,7 +4,7 @@ import {
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import type { EventDTO } from 'shared-types';
+import { IDEMPOTENCY_KEY_HEADER, type EventDTO } from 'shared-types';
 import { EventResult, EventService } from './event.service';
 
 const EVENT: EventDTO = {
@@ -86,6 +86,38 @@ describe('EventService', () => {
     send().error(new ProgressEvent('error'));
 
     expect(results).toEqual([{ kind: 'unavailable' }]);
+  });
+
+  describe('idempotency key', () => {
+    /** Sends the event, answers it and returns the key that was used. */
+    function keyOf(outcome: 'success' | 'failure', event = EVENT) {
+      const request = send(event);
+      if (outcome === 'success') {
+        request.flush(event, { status: 201, statusText: 'Created' });
+      } else {
+        request.error(new ProgressEvent('error'));
+      }
+      return request.request.headers.get(IDEMPOTENCY_KEY_HEADER);
+    }
+
+    it('should repeat the key when retrying the same event', () => {
+      const key = keyOf('failure');
+
+      expect(key).toMatch(/^[0-9a-f]{32}$/);
+      expect(keyOf('success')).toBe(key);
+    });
+
+    it('should change the key when the data changes', () => {
+      const key = keyOf('failure');
+
+      expect(keyOf('success', { ...EVENT, capacidade: 10 })).not.toBe(key);
+    });
+
+    it('should change the key after a confirmation', () => {
+      const key = keyOf('success');
+
+      expect(keyOf('success')).not.toBe(key);
+    });
   });
 
   it('should give up after 15 seconds', () => {

@@ -185,6 +185,18 @@ describe('EventPage', () => {
       request.flush(EVENT);
     });
 
+    it('should lock the fields only while saving', () => {
+      const locked = () =>
+        Object.keys(VALID).map((label) => field(label).disabled);
+      fillValid();
+      const request = submit();
+      expect(locked()).toEqual([true, true, true, true]);
+
+      request.error(new ProgressEvent('error'));
+      TestBed.tick();
+      expect(locked()).toEqual([false, false, false, false]);
+    });
+
     it('should not send an invalid form', () => {
       query('form').dispatchEvent(new Event('submit', { cancelable: true }));
       http.expectNone('/api/events');

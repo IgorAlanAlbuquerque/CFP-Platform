@@ -4,7 +4,11 @@ import axios, { type AxiosInstance } from 'axios';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { EVENT_CAPACITY, EVENT_RULES } from 'shared-types';
+import {
+  EVENT_CAPACITY,
+  EVENT_RULES,
+  IDEMPOTENCY_KEY_HEADER,
+} from 'shared-types';
 import { AppModule } from '../app.module';
 
 const valid = {
@@ -26,7 +30,10 @@ describe('/api/events', () => {
   let app: INestApplication;
   let http: AxiosInstance;
 
-  const post = (body?: unknown) => http.post('/events', body);
+  const post = (body?: unknown, key?: string) =>
+    http.post('/events', body, {
+      headers: key === undefined ? {} : { [IDEMPOTENCY_KEY_HEADER]: key },
+    });
 
   beforeEach(async () => {
     folder = mkdtempSync(join(tmpdir(), 'cfp-events-'));
@@ -65,6 +72,44 @@ describe('/api/events', () => {
     expect(listed.status).toBe(200);
     expect(listed.data).toEqual([valid]);
   });
+
+  it('registers a retry with the same key only once', async () => {
+    const first = await post(valid, 'attempt-key-0001');
+    const retry = await post(valid, 'attempt-key-0001');
+
+    expect(retry.status).toBe(first.status);
+    expect(retry.data).toEqual(first.data);
+    expect((await http.get('/events')).data).toEqual([valid]);
+  });
+
+  it('registers equal events sent with different keys or none', async () => {
+    await post(valid, 'attempt-key-0001');
+    await post(valid, 'attempt-key-0002');
+    await post(valid);
+
+    expect((await http.get('/events')).data).toEqual([valid, valid, valid]);
+  });
+
+  it('rejects a key reused with other data with 409', async () => {
+    await post(valid, 'attempt-key-0001');
+    const response = await post(
+      { ...valid, capacidade: 10 },
+      'attempt-key-0001',
+    );
+
+    expect(response.status).toBe(409);
+    expect((await http.get('/events')).data).toEqual([valid]);
+  });
+
+  it.each(['', 'short', 'a'.repeat(65), 'has spaces in the key'])(
+    'rejects the malformed key "%s" with 400',
+    async (key) => {
+      const response = await post(valid, key);
+
+      expect(response.status).toBe(400);
+      expect((await http.get('/events')).data).toEqual([]);
+    },
+  );
 
   const allFields = ['capacidade', 'data', 'endereco', 'nome'];
 

@@ -7,6 +7,12 @@ export interface EventDTO {
   data: string;
 }
 
+/**
+ * Request header that identifies one registration attempt. Repeating a POST
+ * with the same key returns the event already registered.
+ */
+export const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+
 export interface EventFieldError {
   field: string;
   messages: string[];
